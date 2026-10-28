@@ -1,24 +1,18 @@
 # Plan
 
-- Prior to requesting parts I'm going to test the range of BLE indoors, if it doesn't work I will look into ZigBee and ask Slav and Norbert for advice.
+Air quality sensors (VOC, temperature, humidity, CO2) and an anomaly detection edge AI for the purpose of detecting changes for educational settings.
 
-Air quality sensors (VOC, temp., humidity, PM2.5) and an anomoly detection edge AI for the purpose of detecting changes for educational settings.
+You would have a set of ESP32s with the sensors connected, that communicate over ZigBee to a Raspberry Pi that will recieve the data with ZigBee2MQTT. Raw data will be sent to InfluxDB (running in Docker) and the AI will process the data against the model for anomaly detection and send the data to InfluxDB.
 
-You would have a set of ESP32s with the sensors connected, that communicate over BLE with MQTT to a Raspberry Pi that runs the edge AI and sends to the server the data.
-
-The server and database will be a self-hosted Java Spring and database (look into IoT DBs), both running through Docker on a PC. The front-end would be a React Native app that recieves updates if an anomoly is detected and can view data visualisations.
-
-<img width="597" height="671" alt="image" src="https://github.com/user-attachments/assets/cd7b4a5c-83be-4fd0-8b71-fc0480bc90a8" />
+For data visualisation, I will use Grafana running in Docker, the InfluxDB will be a data source. I will have a dashboard that displays three time series graph for all three classrooms and three state timelines for the anomalies with a history of them (including when they were resolved).
 
 ## Parts
 
 - Raspberry Pi (MQTT broker and edge AI)
 - Per ESP32:
-    - ESP32 with BLE
-    - Temperture sensor
-    - Humidity sensor
-    - VOC sensor
-    - PM2.5 sensor
-    - Other sensors?
+    - ESP32-C6
+    - DHT22
+    - CCS811
     - Breadboard
+- PC with Docker
   
